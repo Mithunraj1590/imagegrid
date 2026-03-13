@@ -24,3 +24,99 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Hide non-current A4 pages off-screen (keeps them in DOM so they print) */
+#a4-grid-print-area {
+  position: relative;
+}
+.a4-page-offscreen {
+  position: absolute !important;
+  left: -99999px !important;
+  top: 0 !important;
+  pointer-events: none !important;
+  /* don't use visibility:hidden so print engine still has content */
+}
+
+/* Print: no header/footer gap - content fills the page */
+@page {
+  size: A4;
+  margin: 0 !important;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    min-height: auto !important;
+  }
+  body {
+    background: white !important;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+  .print\:p-0 {
+    padding: 0 !important;
+  }
+  .print\:py-0 {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  /* Remove any wrapper gap so grid touches page edges */
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #a4-grid-print-area {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  /* Show all A4 pages when printing (including off-screen ones) */
+  .a4-page-offscreen {
+    position: static !important;
+    left: auto !important;
+    pointer-events: auto !important;
+  }
+  .a4-page,
+  .a4-page.hidden {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important;
+    grid-template-rows: 1fr 1fr 1fr !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-width: 210mm !important;
+    min-height: 297mm !important;
+    gap: 2mm !important;
+    padding: 3mm !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important; /* no centering = no white gap */
+    box-sizing: border-box !important;
+  }
+  .a4-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .a4-page > div {
+    min-height: 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+  }
+  .a4-page img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+}
