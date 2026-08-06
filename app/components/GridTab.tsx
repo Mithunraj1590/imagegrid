@@ -79,16 +79,16 @@ export default function GridTab({ images, printRef }: Props) {
               {Array.from({ length: IMAGES_PER_PAGE }).map((_, cellIndex) => (
                 <div
                   key={cellIndex}
-                  className="a4-cell min-h-0 overflow-hidden rounded bg-zinc-100 print:rounded-sm"
+                  className="a4-cell relative min-h-0 min-w-0 overflow-hidden  print:rounded-sm"
                 >
                   {pageImages[cellIndex] ? (
                     <img
                       src={pageImages[cellIndex]}
                       alt={`Page ${pageIndex + 1}, image ${cellIndex + 1}`}
-                      className="h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-contain"
                     />
                   ) : (
-                    <div className="h-full w-full bg-zinc-100" />
+                    <div className="absolute inset-0" />
                   )}
                 </div>
               ))}
